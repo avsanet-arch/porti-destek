@@ -63,3 +63,5 @@ flutter/web/
 flutter/*.sh
 porti/out/
 
+!porti/*.svg
+
