@@ -1,1 +1,4 @@
 * text=auto
+porti/*.sh text eol=lf
+porti/out/ -text
+
