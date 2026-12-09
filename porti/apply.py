@@ -59,6 +59,13 @@ def main():
     rc = "flutter/windows/runner/Runner.rc"
     sub(rc, '"RustDesk Remote Desktop"', '"Porti Destek"' if variant == "destek" else '"Porti Destek Teknisyen"')
     sub(rc, 'VALUE "ProductName", "RustDesk"', 'VALUE "ProductName", "Porti Destek"')
+    # tek dosya paketleyicinin (asil indirilen exe) dosya bilgileri
+    desc = "Porti Destek" if variant == "destek" else "Porti Destek Teknisyen"
+    pc = "libs/portable/Cargo.toml"
+    sub(pc, 'description = "RustDesk Remote Desktop"', f'description = "{desc}"')
+    sub(pc, 'ProductName = "RustDesk"', 'ProductName = "Porti Destek"')
+    sub(pc, 'OriginalFilename = "rustdesk.exe"', 'OriginalFilename = "PortiDestek.exe"')
+    sub(pc, 'FileDescription = "RustDesk Remote Desktop"', f'FileDescription = "{desc}"')
 
     # 4) Simgeler (porti/out icinde make_icons.sh ile uretilir)
     out = ROOT / "porti" / "out"
